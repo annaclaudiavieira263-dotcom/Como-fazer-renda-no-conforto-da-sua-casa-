@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACELERE: O Caminho para a Alta Performance</title>
+    <style>
+        /* Variáveis CSS para Cores - Novo Tema Roxo */
+        :root {
+            --cor-primaria: #6F42C1; /* Roxo para destaque */
+            --cor-secundaria: #DC3545; /* Vermelho para CTA (Urgência) */
+            --cor-fundo: #FFFFFF; /* Fundo branco e limpo */
+            --cor-texto: #212529; /* Texto escuro */
+            --cor-clara: #F8F9FA; /* Fundo claro para seções */
+            --sombra-fina: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Reset Básico e Estilo de Fonte */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            line-height: 1.6;
+            color: var(--cor-texto);
+            background-color: var(--cor-fundo);
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Seção Hero/Topo */
+        .hero {
+            background-color: var(--cor-fundo);
+            text-align: center;
+            padding: 50px 20px 30px;
+        }
+
+        .hero h1 {
+            font-size: 2.8em;
+            color: var(--cor-primaria);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .hero p.subtitulo {
+            font-size: 1.3em;
+            color: #6C757D;
+            margin-bottom: 30px;
+            font-weight: 400;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Vídeo */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; 
+            height: 0;
+            overflow: hidden;
+            max-width: 750px;
+            margin: 0 auto 30px;
+            border-radius: 8px;
+            box-shadow: var(--sombra-fina);
+            border: 3px solid var(--cor-primaria); /* Borda de destaque */
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Botão CTA Principal */
+        .cta-principal {
+            display: inline-block;
+            background-color: var(--cor-secundaria);
+            color: white;
+            font-size: 1.6em;
+            font-weight: bold;
+            padding: 15px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        .cta-principal:hover {
+            background-color: #B22222;
+            transform: scale(1.03);
+        }
+
+        /* Títulos de Seção */
+        h2 {
+            text-align: center;
+            font-size: 2.2em;
+            color: var(--cor-primaria);
+            margin-bottom: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #E0E0E0;
+        }
+        
+        /* Seção de Conteúdo */
+        section {
+            padding: 40px 0;
+        }
+        
+        /* Descrição */
+        .descricao p {
+            font-size: 1.1em;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            text-align: center;
+        }
+
+        /* Benefícios (Lista de Ícones) */
+        .beneficios {
+            background-color: var(--cor-clara);
+        }
+
+        .lista-beneficios {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            gap: 20px;
+        }
+
+        .beneficio-item {
+            width: 30%;
+            min-width: 250px;
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #E0E0E0;
+            border-radius: 5px;
+            background: var(--cor-fundo);
+        }
+
+        .beneficio-item strong {
+            display: block;
+            font-size: 1.1em;
+            color: var(--cor-texto);
+            margin-bottom: 8px;
+        }
+        
+        .beneficio-item::before {
+            content: "✓"; /* Ícone simples de checagem */
+            display: block;
+            font-size: 2em;
+            color: var(--cor-primaria);
+            margin-bottom: 10px;
+        }
+
+
+        /* Depoimentos */
+        .depoimentos {
+            padding-bottom: 60px;
+        }
+
+        .depoimentos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .depoimento-card {
+            background-color: var(--cor-clara);
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: var(--sombra-fina);
+            border-left: 4px solid var(--cor-secundaria);
+        }
+
+        .depoimento-card p {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .depoimento-card .autor {
+            font-weight: bold;
+            color: var(--cor-texto);
+            display: block;
+        }
+
+        /* Chamada para Ação Final */
+        .cta-final {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--cor-primaria);
+            color: var(--cor-clara);
+            border-top: 5px solid var(--cor-secundaria);
+        }
+        
+        .cta-final h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--cor-texto);
+            color: #999;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 0.8em;
+        }
+
+        /* Media Queries para Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2em;
+            }
+
+            .beneficio-item {
+                width: 45%;
+            }
+        }
+        
+        @media (max-width: 500px) {
+             .beneficio-item {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="container">
+            <h1>ACELERE: O Caminho para a Alta Performance</h1>
+            <p class="subtitulo">Descubra o Framework Secreto que 1% das pessoas utiliza para multiplicar resultados sem esgotamento.</p>
+
+            <div class="video-container">
+                <iframe src="https://drive.google.com/file/d/1Rstq8iA4AnUHqtwPTn4euMyDxN5RORvn/preview" title="Vídeo de Apresentação" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+
+            <a href="https://pay.kiwify.com.br/zBS6F7m" class="cta-principal">EU QUERO ALTA PERFORMANCE AGORA!</a>
+        </div>
+    </header>
+
+    <section class="descricao">
+        <div class="container">
+            <h2>O Fim da Procrastinação e do Esgotamento</h2>
+            <p>
+                Este sistema foi desenhado para eliminar a inércia e o cansaço mental. Não é sobre trabalhar mais, mas sim sobre trabalhar de forma exponencialmente mais inteligente. Transformamos a confusão em clareza, a dúvida em ação e o potencial em resultados concretos.
+            </p>
+            <p>
+                Você terá acesso a um método limpo, testado e validado em centenas de casos de sucesso. Prepare-se para ver uma mudança imediata na forma como você se relaciona com o trabalho, o tempo e o sucesso.
+            </p>
+        </div>
+    </section>
+
+    <section class="beneficios">
+        <div class="container">
+            <h2>Nossos Pilares de Transformação</h2>
+            <ul class="lista-beneficios">
+                <li class="beneficio-item">
+                    <strong>Foco Inabalável</strong>
+                    <p>Técnicas para manter a concentração em tarefas críticas, blindando-se contra distrações.</p>
+                </li>
+                <li class="beneficio-item">
+                    <strong>Otimização de Tempo</strong>
+                    <p>Métodos para executar em 3 horas o que antes levava um dia inteiro, liberando seu tempo.</p>
+                </li>
+                <li class="beneficio-item">
+                    <strong>Clareza de Metas</strong>
+                    <p>Defina objetivos de maneira estratégica, sabendo exatamente o que fazer a cada momento.</p>
+                </li>
+                <li class="beneficio-item">
+                    <strong>Energia Sustentável</strong>
+                    <p>Aprenda a gerenciar sua energia mental e física para manter um ritmo alto sem burnout.</p>
+                </li>
+                <li class="beneficio-item">
+                    <strong>Sistema Plug-and-Play</strong>
+                    <p>Conteúdo direto ao ponto e pronto para ser aplicado no seu trabalho ou negócio hoje mesmo.</p>
+                </li>
+                <li class="beneficio-item">
+                    <strong>Comunidade de Elite</strong>
+                    <p>Faça parte de um grupo exclusivo de indivíduos focados em alta performance e crescimento.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="depoimentos">
+        <div class="container">
+            <h2>Quem Já Transformou Sua Vida Com ACELERE</h2>
+            <div class="depoimentos-grid">
+                <div class="depoimento-card">
+                    <p>"Nunca pensei que seria possível ser tão produtivo sem me sentir esgotado. A metodologia é simples, direta e os resultados são visíveis desde o primeiro dia. Recomendo 100%."</p>
+                    <span class="autor">Alexandre F. - Executivo</span>
+                </div>
+                <div class="depoimento-card">
+                    <p>"Meu maior problema era a procrastinação. Este curso me deu as ferramentas mentais para superar isso. Minha renda aumentou significativamente em 90 dias."</p>
+                    <span class="autor">Beatriz L. - Freelancer</span>
+                </div>
+                <div class="depoimento-card">
+                    <p>"Conteúdo de alto valor, design moderno e suporte rápido. É o investimento mais valioso que fiz na minha carreira. O módulo de foco é espetacular."</p>
+                    <span class="autor">Carlos P. - Gestor de Projetos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-final" id="cta-final">
+        <div class="container">
+            <h3>Seu Tempo de Esperar Acabou!</h3>
+            <p>Junte-se a nós e comece a viver a vida de alta performance que você merece.</p>
+            <a href="https://pay.kiwify.com.br/zBS6F7m" class="cta-principal">GARANTA SUA VAGA COM CONDIÇÕES ESPECIAIS</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Nome da Empresa/Marca. Todos os direitos reservados. | Documentos Legais.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
